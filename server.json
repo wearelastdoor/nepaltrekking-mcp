@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.nepaltrekking/nepal-trekking",
+  "title": "nepaltrekking.ai Nepal Trekking & Travel Data",
+  "description": "Free, read-only remote MCP server by LastDoor for verified Nepal trekking costs (13% VAT disclosed), 46 treks, 116 all-Nepal experiences, 24 ranked hotels, 2,432 TAAN/NMA agencies, deterministic safety and permit rules, and a 6-file local nepal-trip/ folder generator.",
+  "version": "1.16.0",
+  "websiteUrl": "https://nepaltrekking.ai/mcp-connect/",
+  "repository": {
+    "url": "https://github.com/wearelastdoor/nepaltrekking-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nepaltrekking.ai/mcp"
+    }
+  ]
+}

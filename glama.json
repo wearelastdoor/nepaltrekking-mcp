@@ -1,0 +1,12 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "pravashkarki"
+  ],
+  "name": "nepaltrekking.ai",
+  "description": "Free, read-only remote MCP server by LastDoor for Nepal trekking costs, official permits, deterministic safety rules, 2,432 TAAN and NMA agencies, 24 ranked hotels, and local nepal-trip/ folder planning.",
+  "homepage": "https://nepaltrekking.ai/mcp-connect/",
+  "remoteUrl": "https://nepaltrekking.ai/mcp",
+  "transport": "streamable-http",
+  "authRequired": false
+}

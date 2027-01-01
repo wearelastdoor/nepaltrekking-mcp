@@ -1,0 +1,23 @@
+# Smithery remote MCP server configuration for nepaltrekking.ai (LastDoor)
+# Author: Pravash Karki - pravashkarki.com
+runtime: remote
+remote:
+  url: https://nepaltrekking.ai/mcp
+  transport: streamable-http
+name: nepaltrekking-ai
+displayName: nepaltrekking.ai Nepal Trekking & Travel
+description: >
+  Free, read-only remote MCP server by LastDoor with 46 verified Nepal treks,
+  116 all-Nepal experiences across all 7 provinces, 24 mechanically ranked
+  hotels, 2,432 TAAN/NMA registered agencies, deterministic altitude/permit/monsoon
+  safety rules, live Nepal Journal guides, and a 6-file local nepal-trip/ folder
+  kit generator.
+homepage: https://nepaltrekking.ai/mcp-connect/
+privacyPolicyUrl: https://nepaltrekking.ai/privacy/
+termsOfServiceUrl: https://nepaltrekking.ai/terms/
+categories:
+  - travel
+  - research
+  - planning
+authentication:
+  required: false

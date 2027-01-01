@@ -1,0 +1,33 @@
+{
+  "manifest_version": "0.2",
+  "name": "nepaltrekking-ai",
+  "display_name": "nepaltrekking.ai Nepal Trip Planner",
+  "version": "1.16.0",
+  "description": "Verified Nepal trekking costs (13% VAT included), 46 treks, 116 all-Nepal experiences, 24 ranked hotels, 2,432 TAAN/NMA agencies, deterministic safety rules, and a 6-file local nepal-trip/ folder builder by LastDoor.",
+  "author": {
+    "name": "LastDoor",
+    "url": "https://lastdoorsolutions.com/"
+  },
+  "homepage": "https://nepaltrekking.ai/mcp-connect/",
+  "documentation": "https://nepaltrekking.ai/mcp-connect/",
+  "support": "mailto:support@lastdoorsolutions.com",
+  "privacy_policy": "https://nepaltrekking.ai/privacy/",
+  "terms_of_service": "https://nepaltrekking.ai/terms/",
+  "server": {
+    "type": "remote",
+    "transport": "streamable-http",
+    "url": "https://nepaltrekking.ai/mcp",
+    "auth": "none"
+  },
+  "tools": [
+    { "name": "search_nepal_trips", "description": "Search 46 Nepal treks and 116 experiences across all 7 provinces." },
+    { "name": "get_trek_dossier", "description": "Full trek ledger, daily elevation itinerary, permits, and safety verdicts." },
+    { "name": "get_experience_dossier", "description": "Full experience details, VAT-inclusive rates, official fees, and safety rules." },
+    { "name": "calculate_trek_cost_split", "description": "Deterministic solo vs small-group (1 to 12 pax) local cost split with 13% VAT." },
+    { "name": "check_permits_and_safety", "description": "Official Nepal permit tariffs, altitude/guide/monsoon safety rules, insurance clauses, and emergency numbers." },
+    { "name": "search_verified_agencies", "description": "Search 2,432 TAAN and NMA agencies with public registration IDs and Scam Watch notices." },
+    { "name": "search_hotels_and_lodges", "description": "Search 24 mechanically ranked Nepal hotels and wellness sanctuaries." },
+    { "name": "search_journal_and_know_nepal", "description": "Search live Nepal Journal guides, route comparisons, and on-arrival visas." },
+    { "name": "generate_trip_folder_kit", "description": "Generate a 6-file local nepal-trip/ Markdown planning workspace." }
+  ]
+}

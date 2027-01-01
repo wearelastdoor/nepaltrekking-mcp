@@ -1,0 +1,40 @@
+name: MCP Endpoint Health
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-live-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify MCP initialize and tools/list
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST https://nepaltrekking.ai/mcp \
+            -H 'Content-Type: application/json' \
+            -H 'MCP-Protocol-Version: 2025-06-18' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"gh-health","version":"1.0"}}}' \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["result"]["serverInfo"]["name"]=="nepaltrekking-ai"'
+
+          curl -fsS -X POST https://nepaltrekking.ai/mcp \
+            -H 'Content-Type: application/json' \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); assert len(d["result"]["tools"])==9'
+
+      - name: Verify MCP Server Card, AI Catalog, OpenAPI GPT, and Agent Skill
+        run: |
+          set -euo pipefail
+          curl -fsS https://nepaltrekking.ai/mcp/server-card \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["name"]=="ai.nepaltrekking/nepal-trekking"'
+          curl -fsS https://nepaltrekking.ai/.well-known/ai-catalog.json \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); assert "/openapi-gpt.json" in d["openapi_gpt"]'
+          curl -fsS https://nepaltrekking.ai/openapi-gpt.json \
+            | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["openapi"]=="3.1.0" and len(d["paths"])==11'
+          curl -fsS https://nepaltrekking.ai/skills/nepal-trip-planner/SKILL.md | grep -q 'name: nepal-trip-planner'
