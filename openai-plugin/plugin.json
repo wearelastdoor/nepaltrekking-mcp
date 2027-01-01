@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nepaltrekking-ai",
+  "version": "1.16.1",
+  "description": "Verified Nepal trekking costs (13% VAT included), official permits, deterministic altitude safety rules, 2,432 TAAN/NMA agencies, 24 ranked hotels, and a 6-file local nepal-trip/ folder builder by LastDoor.",
+  "author": {
+    "name": "LastDoor",
+    "email": "support@lastdoorsolutions.com",
+    "url": "https://lastdoorsolutions.com/"
+  },
+  "homepage": "https://nepaltrekking.ai/mcp-connect/",
+  "repository": "https://github.com/wearelastdoor/nepaltrekking-mcp",
+  "license": "MIT",
+  "keywords": [
+    "nepal",
+    "trekking",
+    "himalaya",
+    "everest",
+    "annapurna",
+    "travel",
+    "permits",
+    "safety"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "nepaltrekking.ai",
+        "shortDescription": "Nepal treks, permits & costs",
+        "longDescription": "Plan safe, fairly priced Nepal treks and all-Nepal trips using verified read-only data from nepaltrekking.ai (a product of LastDoor, lastdoorsolutions.com). Includes 46 verified Nepal treks, 116 all-Nepal experiences across all 7 provinces, 24 mechanically ranked hotels, 2,432 TAAN and NMA registered Nepali agencies, itemized 13% Nepal VAT cost calculators, deterministic altitude/permit/monsoon safety rules, live Nepal Journal guides, and a 6-file local nepal-trip/ Markdown folder kit.",
+        "developerName": "LastDoor",
+        "category": "Travel",
+        "capabilities": [
+          "read"
+        ],
+        "websiteURL": "https://lastdoorsolutions.com/",
+        "supportURL": "https://nepaltrekking.ai/mcp-connect/",
+        "privacyPolicyURL": "https://nepaltrekking.ai/privacy/",
+        "termsOfServiceURL": "https://nepaltrekking.ai/terms/",
+        "defaultPrompt": [
+          "Compare Everest Base Camp vs Annapurna Base Camp for 2 people in October with real 13% VAT local costs.",
+          "Find a quiet 7 to 10 day Nepal trek under 4,200 m with no domestic mountain flight.",
+          "Check official permits, deterministic safety rules, and solo vs group costs for Manaslu Circuit."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
