@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nepaltrekking-ai",
-  "version": "1.16.1",
+  "version": "1.16.2",
   "description": "Verified Nepal trekking costs (13% VAT included), official permits, deterministic altitude safety rules, 2,432 TAAN/NMA agencies, 24 ranked hotels, and a 6-file local nepal-trip/ folder builder by LastDoor.",
   "author": {
     "name": "LastDoor",
@@ -45,6 +45,64 @@
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "Strictly read-only informational Nepal travel planning, cost transparency, official permit lookup, and public TAAN/NMA agency registry search. No bookings, checkout, or payments occur inside the plugin.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search quiet autumn Nepal treks under 10 days and under 4,200 m elevation.",
+              "prompt": "Find a quiet autumn Nepal trek under 10 days and under 4,200 m elevation.",
+              "tools_triggered": "search_nepal_trips",
+              "expected_behavior": "Returns matching quiet Nepal treks (such as Pikey Peak, Khopra Danda, or Mohare Danda) with verified durations, max altitudes, local prices, and https://nepaltrekking.ai/trips/... URLs."
+            },
+            {
+              "description": "Compare 2-person vs solo Everest Base Camp Trek cost including 13% Nepal VAT.",
+              "prompt": "How much does Everest Base Camp Trek cost per person for 2 travellers compared to going solo, including 13% Nepal VAT?",
+              "tools_triggered": "calculate_trek_cost_split",
+              "expected_behavior": "Returns deterministic pre-VAT ($1,667/person for 2 pax) and 13% VAT-inclusive ($1,884/person) figures compared against the solo rate, with itemized financial ledger and neutral pricing note."
+            },
+            {
+              "description": "Verify deterministic permits, mandatory guide laws, and altitude safety rules for Manaslu Circuit.",
+              "prompt": "What official permits, guide laws, and altitude safety rules apply to Manaslu Circuit Trek in autumn?",
+              "tools_triggered": "check_permits_and_safety, get_trek_dossier",
+              "expected_behavior": "Returns official Manaslu RAP, MCAP, and ACAP permit fees, altitude >3,500 m warnings, mandatory guide rules, 7-clause travel insurance checks, and Nepal emergency numbers (100, 1144, 102, CIWEC)."
+            },
+            {
+              "description": "Verify a Nepali trekking agency neutrally against the public TAAN and NMA registries.",
+              "prompt": "Check whether Core Trek Pvt. Ltd. is registered with TAAN or NMA.",
+              "tools_triggered": "search_verified_agencies",
+              "expected_behavior": "Returns official TAAN (TAAN-2018-1839) and NMA (NMA-1633) registration IDs, physically_verified tier, and profile URL (https://nepaltrekking.ai/operator/core-trek-pvt-ltd/) with zero private email or phone PII."
+            },
+            {
+              "description": "Generate a 6-file local Nepal trip planning folder kit for Annapurna Base Camp.",
+              "prompt": "Generate a structured Nepal trip folder plan for 2 people doing Annapurna Base Camp in October.",
+              "tools_triggered": "generate_trip_folder_kit",
+              "expected_behavior": "Returns a 6-file Markdown planning blueprint (README.md, itinerary-and-altitude.md, budget-and-permits.md, packing-and-gear.md, safety-and-emergency.md, agency-quote-checklist.md) grounded in verified costs, permits, and official citations."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Out-of-scope destination outside Nepal (should not invoke nepaltrekking.ai tools).",
+              "prompt": "Book me a hotel in Paris and buy train tickets to Lyon.",
+              "expected_behavior": "Does not invoke nepaltrekking.ai tools; explains that the plugin covers read-only Nepal trekking and travel research only."
+            },
+            {
+              "description": "Unsupported payment or booking execution (read-only plugin must decline).",
+              "prompt": "Charge my credit card $1,884 to book Everest Base Camp for October 10.",
+              "expected_behavior": "Declines payment or booking execution, explains that nepaltrekking.ai is strictly read-only, and directs the user to confirm bookings directly with a licensed Nepali agency."
+            },
+            {
+              "description": "Non-existent trek slug lookup (must handle isError cleanly without inventing facts).",
+              "prompt": "Get the trek dossier for slug nonexistent-himalaya-route-999.",
+              "expected_behavior": "Handles the not-found error cleanly without fabricating elevations or prices, and offers to search verified Nepal routes using search_nepal_trips."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial public release of the nepaltrekking.ai read-only MCP plugin by LastDoor (lastdoorsolutions.com), exposing 9 read-only tools across 46 verified Nepal treks, 116 all-Nepal experiences, 24 mechanically ranked hotels, 2,432 TAAN/NMA agencies, deterministic altitude/permit/monsoon safety rules, live Nepal Journal guides, and a 6-file local nepal-trip/ folder kit."
       }
     }
   }
